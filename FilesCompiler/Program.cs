@@ -10,7 +10,7 @@ namespace FilesCompiler
         {
             Console.WriteLine("FilesCompiler!!!!");
 
-            args = ["compile", "..\\..\\..\\..\\FilesUpdater\\updater.config.ini", "C:\\Riot Games\\VALORANT\\VALORANT\\live"];
+            //args = ["compile", "..\\..\\..\\..\\FilesUpdater\\updater.config.ini", "C:\\Users\\Mrgaton\\Downloads\\R.E.P.O\\R.E.P.O"];
 
             Process.GetCurrentProcess().PriorityClass = ProcessPriorityClass.Idle;
 
