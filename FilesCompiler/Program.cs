@@ -9,7 +9,7 @@ namespace FilesCompiler
         {
             Console.WriteLine("FilesCompiler!!!!");
 
-            args = ["compile", "..\\..\\..\\..\\FilesUpdater\\updater.config.ini", "G:\\juegos\\CatQuestII", "https://github.com/PayasoConEstilo/caque2.git"];
+            //args = ["compile", "..\\..\\..\\..\\FilesUpdater\\updater.config.ini", "C:\\Users\\Mrgaton\\Downloads\\Slime Rancher 2\\Slime Rancher 2", "https://github.com/Mrgaton/asaimwrancher.git"];
             //args = ["git", "G:\\juegos\\CHUCHEL", "https://github.com/PayasoConEstilo/Chucklels.git"];
 
             Process.GetCurrentProcess().PriorityClass = ProcessPriorityClass.Idle;
@@ -17,20 +17,25 @@ namespace FilesCompiler
             if (args.Length > 0)
             {
                 Console.WriteLine(@"Usage:
-    compile 'configFile' 'pathToCompile'
+    compile 'configFile' 'pathToCompile' 'repoUrl'
     git  'filesDir' 'repoUrl'");
 
                 if (string.Equals(args[0], "compile", StringComparison.InvariantCultureIgnoreCase))
                 {
                     string path = Path.GetFullPath(args[1]);
 
-                    Console.WriteLine(path);
+                    Console.WriteLine("Config path: " + path);
 
                     UserConfigStruct.LoadFrom(File.ReadAllText(args[1]));
 
+                    Console.WriteLine("Target Path: " + Path.GetFullPath(args[2]));
+
                     Compiler.Compile(args[2] ?? ".");
 
-                    GitConfigure.SetupAndPushNewRepoHistory(Path.Combine(args[2], Utils.OutputFolder), args[3]);
+                    if (args.Length >= 4 && !string.IsNullOrEmpty(args[3]))
+                    {
+                        GitConfigure.SetupAndPushNewRepoHistory(Path.Combine(args[2], Utils.OutputFolder), args[3]);
+                    }
                 }
                 else if (string.Equals(args[0], "git", StringComparison.InvariantCultureIgnoreCase))
                 {
