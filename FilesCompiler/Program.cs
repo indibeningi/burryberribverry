@@ -9,7 +9,7 @@ namespace FilesCompiler
         {
             Console.WriteLine("FilesCompiler!!!!");
 
-            //args = ["compile", "..\\..\\..\\..\\FilesUpdater\\updater.config.ini", "C:\\Users\\Mrgaton\\Downloads\\Slime Rancher 2\\Slime Rancher 2", "https://github.com/Mrgaton/asaimwrancher.git"];
+            args = ["compile", "..\\..\\..\\..\\FilesUpdater\\updater.config.ini", "F:\\SteamLibrary\\steamapps\\common\\Whispers from the Star Demo", "https://github.com/Mrgaton/wwise-pack.git"];
             //args = ["git", "G:\\juegos\\CHUCHEL", "https://github.com/PayasoConEstilo/Chucklels.git"];
 
             Process.GetCurrentProcess().PriorityClass = ProcessPriorityClass.Idle;
