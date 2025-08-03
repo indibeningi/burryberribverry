@@ -7,10 +7,17 @@ namespace FilesCompiler
     {
         static void Main(string[] args)
         {
+            //Compiler.BrotliFile("C:\\Riot Games\\VALORANT\\VALORANT\\live\\ShooterGame\\Content\\Paks\\pakchunk10-WindowsClient.ucas", "C:\\Users\\Mrgaton\\Downloads\\zstd-v1.5.7-win64\\zstd-v1.5.7-win64\\output.file.br");
+
+
+            //return;
+
             Console.WriteLine("FilesCompiler!!!!");
 
-            args = ["compile", "..\\..\\..\\..\\FilesUpdater\\updater.config.ini", "F:\\SteamLibrary\\steamapps\\common\\Whispers from the Star Demo", "https://github.com/Mrgaton/wwise-pack.git"];
+#if DEBUG
+            args = ["compile", "..\\..\\..\\..\\FilesUpdater\\updater.config.ini", "C:\\Users\\Mrgaton\\Downloads\\Plants-vs-Zombies-GOTY-AtopGames.com\\Plants vs. Zombies GOTY Edition", "https://github.com/Mrgaton/Pvzvmacpm.git"];
             //args = ["git", "G:\\juegos\\CHUCHEL", "https://github.com/PayasoConEstilo/Chucklels.git"];
+#endif
 
             Process.GetCurrentProcess().PriorityClass = ProcessPriorityClass.Idle;
              
